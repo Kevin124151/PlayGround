@@ -1,0 +1,98 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Player/PlayerController.cs" id="1"]
+[ext_resource type="Script" path="res://Scripts/EggDestruction/EggSystem.cs" id="2"]
+[ext_resource type="Script" path="res://Scripts/Systems/GameManager.cs" id="3"]
+
+[sub_resource type="BoxShape3D" id="1"]
+size = Vector3(30, 0.2, 30)
+
+[sub_resource type="BoxMesh" id="2"]
+size = Vector3(30, 0.2, 30)
+
+[sub_resource type="CapsuleShape3D" id="3"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereMesh" id="4"]
+radius = 2.0
+height = 4.0
+
+[sub_resource type="SphereShape3D" id="5"]
+radius = 2.0
+
+[node name="Main" type="Node3D"]
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+position = Vector3(8, 14, 8)
+rotation = Vector3(-0.7, 0.4, 0)
+shadow_enabled = true
+
+[node name="Lab" type="Node3D" parent="."]
+
+[node name="Floor" type="StaticBody3D" parent="Lab"]
+position = Vector3(0, -0.1, 0)
+
+[node name="FloorShape" type="CollisionShape3D" parent="Lab/Floor"]
+shape = SubResource("1")
+
+[node name="FloorMesh" type="MeshInstance3D" parent="Lab/Floor"]
+mesh = SubResource("2")
+
+
+[node name="Player" type="CharacterBody3D" parent="." groups=["player"]]
+position = Vector3(0, 1, 8)
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("3")
+
+[node name="Head" type="Node3D" parent="Player"]
+position = Vector3(0, 0.65, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head"]
+current = true
+fov = 75.0
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D"]
+target_position = Vector3(0, 0, -3)
+
+[node name="EggSystem" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Egg" type="Node3D" parent="EggSystem"]
+position = Vector3(0, 2.2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="EggSystem/Egg"]
+mesh = SubResource("4")
+
+[node name="EggCollision" type="StaticBody3D" parent="EggSystem/Egg"]
+
+[node name="EggShape" type="CollisionShape3D" parent="EggSystem/Egg/EggCollision"]
+shape = SubResource("5")
+
+[node name="Hud" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Mode" type="Label" parent="Hud"]
+layout_mode = 0
+position = Vector2(24, 18)
+text = "Rude Crack"
+
+[node name="Objective" type="Label" parent="Hud"]
+layout_mode = 0
+position = Vector2(24, 48)
+text = "Objective"
+
+[node name="Status" type="Label" parent="Hud"]
+layout_mode = 0
+position = Vector2(24, 78)
+text = "Controls"
